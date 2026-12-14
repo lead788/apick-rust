@@ -2,7 +2,7 @@
 name = "apick-api"
 version = "1.0.0"
 edition = "2021"
-rust-version = "1.70"
+rust-version = "1.71"
 description = "APICK Korean data and AI REST API client: 220 services for business, real estate, web data, OCR and document conversion."
 readme = "README.md"
 license = "MIT"
