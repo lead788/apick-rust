@@ -1,0 +1,23 @@
+[package]
+name = "apick-api"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "APICK Korean data and AI REST API client: 220 services for business, real estate, web data, OCR and document conversion."
+readme = "README.md"
+license = "MIT"
+repository = "https://github.com/lead788/apick-rust"
+homepage = "https://apick.app"
+documentation = "https://docs.rs/apick-api"
+keywords = ["apick", "rest", "api-client", "korea", "ocr"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = [".github/", "tools/", "data/"]
+
+[features]
+default = ["ureq-transport"]
+# 기본 HTTP 전송(ureq + rustls). 끄면 Transport 를 직접 구현해 넘겨야 한다.
+ureq-transport = ["dep:ureq"]
+
+[dependencies]
+serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls"], optional = true }
