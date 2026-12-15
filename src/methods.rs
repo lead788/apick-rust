@@ -480,20 +480,11 @@ impl Client {
     pub fn request_resident_registration_cho(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_RESIDENT_REGISTRATION_CHO, body)
     }
-    pub fn request_gov24_bundle(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REQUEST_GOV24_BUNDLE, body)
-    }
     pub fn request_vehicle_register_doc(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_VEHICLE_REGISTER_DOC, body)
     }
     pub fn request_nps_bundle(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_NPS_BUNDLE, body)
-    }
-    pub fn request_hometax_bundle(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REQUEST_HOMETAX_BUNDLE, body)
-    }
-    pub fn request_hometax_biz_bundle(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REQUEST_HOMETAX_BIZ_BUNDLE, body)
     }
     pub fn request_efine_license_info(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_EFINE_LICENSE_INFO, body)

@@ -160,11 +160,8 @@ pub static REQUEST_FINANCIAL_STATEMENT_CERT: ServiceDef = ServiceDef { name: "re
 pub static REQUEST_CLOSURE_CERT: ServiceDef = ServiceDef { name: "requestClosureCert", endpoint: "/rest/req_closure_cert", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
 pub static REQUEST_RESIDENT_REGISTRATION: ServiceDef = ServiceDef { name: "requestResidentRegistration", endpoint: "/rest/req_resident_registration", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_RESIDENT_REGISTRATION_CHO: ServiceDef = ServiceDef { name: "requestResidentRegistrationCho", endpoint: "/rest/req_resident_registration_cho", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
-pub static REQUEST_GOV24_BUNDLE: ServiceDef = ServiceDef { name: "requestGov24Bundle", endpoint: "/rest/req_gov24_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_VEHICLE_REGISTER_DOC: ServiceDef = ServiceDef { name: "requestVehicleRegisterDoc", endpoint: "/rest/req_vehicle_register_doc", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_NPS_BUNDLE: ServiceDef = ServiceDef { name: "requestNpsBundle", endpoint: "/rest/req_nps_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
-pub static REQUEST_HOMETAX_BUNDLE: ServiceDef = ServiceDef { name: "requestHometaxBundle", endpoint: "/rest/req_hometax_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
-pub static REQUEST_HOMETAX_BIZ_BUNDLE: ServiceDef = ServiceDef { name: "requestHometaxBizBundle", endpoint: "/rest/req_hometax_biz_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
 pub static REQUEST_EFINE_LICENSE_INFO: ServiceDef = ServiceDef { name: "requestEfineLicenseInfo", endpoint: "/rest/req_efine_license_info", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_EFINE_PENALTY_POINTS: ServiceDef = ServiceDef { name: "requestEfinePenaltyPoints", endpoint: "/rest/req_efine_penalty_points", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_EFINE_LICENSE_SUSPENSION: ServiceDef = ServiceDef { name: "requestEfineLicenseSuspension", endpoint: "/rest/req_efine_license_suspension", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -222,7 +219,7 @@ pub static FIRECRAWL_DEEP_RESEARCH: ServiceDef = ServiceDef { name: "firecrawlDe
 pub static JINA_READER_POST: ServiceDef = ServiceDef { name: "jinaReaderPost", endpoint: "/rest/r", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 90000, filename: None };
 pub static JINA_DEEP_SEARCH: ServiceDef = ServiceDef { name: "jinaDeepSearch", endpoint: "/rest/deepsearch/v1/chat/completions", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 200000, filename: None };
 
-pub static ALL: [&ServiceDef; 220] = [
+pub static ALL: [&ServiceDef; 217] = [
     &BUSINESS_DETAILS,
     &VENTURE_BUSINESS,
     &ECOMMERCE_REGISTRATION,
@@ -382,11 +379,8 @@ pub static ALL: [&ServiceDef; 220] = [
     &REQUEST_CLOSURE_CERT,
     &REQUEST_RESIDENT_REGISTRATION,
     &REQUEST_RESIDENT_REGISTRATION_CHO,
-    &REQUEST_GOV24_BUNDLE,
     &REQUEST_VEHICLE_REGISTER_DOC,
     &REQUEST_NPS_BUNDLE,
-    &REQUEST_HOMETAX_BUNDLE,
-    &REQUEST_HOMETAX_BIZ_BUNDLE,
     &REQUEST_EFINE_LICENSE_INFO,
     &REQUEST_EFINE_PENALTY_POINTS,
     &REQUEST_EFINE_LICENSE_SUSPENSION,
