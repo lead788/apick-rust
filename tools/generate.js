@@ -22,7 +22,7 @@ for (const s of services) {
 const q = (v) => JSON.stringify(v);
 let rs = '// 자동 생성 파일입니다. tools/generate.js 로 다시 만드세요. 직접 고치지 마세요.\nuse crate::{BodyKind, Method, OutputKind, ServiceDef};\n\n';
 for (const s of services) {
-	rs += `pub static ${s.konst}: ServiceDef = ServiceDef { name: ${q(s.name)}, endpoint: ${q(s.endpoint)}, method: Method::${s.method === 'GET' ? 'Get' : 'Post'}, body: BodyKind::${s.json ? 'Json' : 'Form'}, output: OutputKind::${s.output === 'binary' ? 'Binary' : 'Json'}, timeout_ms: ${s.timeoutMs || 0}, filename: ${s.filename ? 'Some(' + q(s.filename) + ')' : 'None'} };\n`;
+	rs += `pub static ${s.konst}: ServiceDef = ServiceDef { name: ${q(s.name)}, endpoint: ${q(s.endpoint)}, method: Method::${s.method === 'GET' ? 'Get' : 'Post'}, body: BodyKind::${s.json ? 'Json' : 'Form'}, output: OutputKind::${s.output === 'binary' ? 'Binary' : s.output === 'auto' ? 'Auto' : 'Json'}, timeout_ms: ${s.timeoutMs || 0}, filename: ${s.filename ? 'Some(' + q(s.filename) + ')' : 'None'} };\n`;
 }
 rs += `\npub static ALL: [&ServiceDef; ${services.length}] = [\n` + services.map((s) => `    &${s.konst},`).join('\n') + '\n];\n';
 fs.writeFileSync(path.join(root, 'src', 'services.rs'), rs);

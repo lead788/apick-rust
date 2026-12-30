@@ -48,6 +48,8 @@ pub enum BodyKind {
 pub enum OutputKind {
     Json,
     Binary,
+    /// 응답에 따라 파일 또는 JSON 을 돌려준다.
+    Auto,
 }
 
 /// 서비스 하나의 정의(자동 생성).
@@ -349,7 +351,7 @@ impl Client {
         }
         let is_get = service.method == Method::Get;
 
-        let accept = if service.output == OutputKind::Binary { "*/*" } else { "application/json" };
+        let accept = if service.output == OutputKind::Json { "application/json" } else { "*/*" };
         let mut headers: Vec<(String, String)> = vec![
             ("Authorization".to_string(), format!("Bearer {}", self.api_key)),
             ("Accept".to_string(), accept.to_string()),
@@ -419,7 +421,7 @@ impl Client {
         let ok = (200..300).contains(&raw.status);
         let content_type = content_type_full.split(';').next().unwrap_or("").trim().to_string();
 
-        if service.output == OutputKind::Binary && !is_json && ok {
+        if service.output != OutputKind::Json && !is_json && ok {
             let disposition = raw.headers.get("content-disposition").cloned().unwrap_or_default();
             return Ok(Response {
                 status: raw.status,
