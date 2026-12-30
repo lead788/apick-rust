@@ -68,11 +68,11 @@ fn api_code(e: Error) -> String {
 
 #[test]
 fn service_list_is_complete_and_unique() {
-    assert_eq!(ALL.len(), 728);
+    assert_eq!(ALL.len(), 730);
     let mut names: Vec<&str> = ALL.iter().map(|s| s.name).collect();
     names.sort_unstable();
     names.dedup();
-    assert_eq!(names.len(), 728);
+    assert_eq!(names.len(), 730);
 }
 
 #[test]
@@ -147,7 +147,7 @@ fn form_service_builds_multipart() {
 
 #[test]
 fn get_service_uses_query_string() {
-    let get = find(|s| s.method == Method::Get && s.output == OutputKind::Json);
+    let get = find(|s| s.method == Method::Get && s.output == OutputKind::Json && !s.endpoint.contains('{'));
     let m = mock(ok_handler());
     let client = client_with(&m, "k1");
     client.call(get, &Body::form().field("job_id", "a b&c")).unwrap();

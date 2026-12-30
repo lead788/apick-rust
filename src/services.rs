@@ -46,8 +46,8 @@ pub static COURT_AUCTION_CHANGES: ServiceDef = ServiceDef { name: "courtAuctionC
 pub static COURT_AUCTION_PHOTOS: ServiceDef = ServiceDef { name: "courtAuctionPhotos", endpoint: "/rest/court_auction_photos", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static COURT_AUCTION_DOCS: ServiceDef = ServiceDef { name: "courtAuctionDocs", endpoint: "/rest/court_auction_docs", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static COURT_AUCTION_DOCS_STATUS: ServiceDef = ServiceDef { name: "courtAuctionDocsStatus", endpoint: "/rest/court_auction_docs/status", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
-pub static COURT_AUCTION_JOB: ServiceDef = ServiceDef { name: "courtAuctionJob", endpoint: "/rest/court_auction_jobs", method: Method::Get, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
-pub static COURT_AUCTION_JOB_FILE: ServiceDef = ServiceDef { name: "courtAuctionJobFile", endpoint: "/rest/court_auction_jobs", method: Method::Get, body: BodyKind::Form, output: OutputKind::Binary, timeout_ms: 120000, filename: Some("court_auction_file") };
+pub static COURT_AUCTION_JOB: ServiceDef = ServiceDef { name: "courtAuctionJob", endpoint: "/rest/court_auction_jobs/{jobId}", method: Method::Get, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
+pub static COURT_AUCTION_JOB_FILE: ServiceDef = ServiceDef { name: "courtAuctionJobFile", endpoint: "/rest/court_auction_jobs/{jobId}/file", method: Method::Get, body: BodyKind::Form, output: OutputKind::Binary, timeout_ms: 120000, filename: Some("court_auction_file") };
 pub static BID_NOTICE: ServiceDef = ServiceDef { name: "bidNotice", endpoint: "/rest/bid_notice", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
 pub static BID_AWARD: ServiceDef = ServiceDef { name: "bidAward", endpoint: "/rest/bid_award", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
 pub static DART_DISCLOSURE: ServiceDef = ServiceDef { name: "dartDisclosure", endpoint: "/rest/dart_disclosure", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
@@ -729,8 +729,10 @@ pub static LLM_MODELS: ServiceDef = ServiceDef { name: "llmModels", endpoint: "/
 pub static LLM_CHAT: ServiceDef = ServiceDef { name: "llmChat", endpoint: "/rest/llm/chat", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 620000, filename: None };
 pub static LLM_SESSIONS: ServiceDef = ServiceDef { name: "llmSessions", endpoint: "/rest/llm/sessions/create", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static TEXT_PRONUNCIATION: ServiceDef = ServiceDef { name: "textPronunciation", endpoint: "/rest/llm/text_pronunciation", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 140000, filename: None };
+pub static IMAGE_BATCH_STATUS: ServiceDef = ServiceDef { name: "imageBatchStatus", endpoint: "/rest/image-generation/jobs/{job_id}", method: Method::Get, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static IMAGE_BATCH_RESULT: ServiceDef = ServiceDef { name: "imageBatchResult", endpoint: "/rest/image-generation/jobs/{job_id}/images/{index}", method: Method::Get, body: BodyKind::Form, output: OutputKind::Auto, timeout_ms: 35000, filename: Some("image_batch_result") };
 
-pub static ALL: [&ServiceDef; 728] = [
+pub static ALL: [&ServiceDef; 730] = [
     &BUSINESS_DETAILS,
     &VENTURE_BUSINESS,
     &ECOMMERCE_REGISTRATION,
@@ -1459,4 +1461,6 @@ pub static ALL: [&ServiceDef; 728] = [
     &LLM_CHAT,
     &LLM_SESSIONS,
     &TEXT_PRONUNCIATION,
+    &IMAGE_BATCH_STATUS,
+    &IMAGE_BATCH_RESULT,
 ];

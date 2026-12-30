@@ -2187,4 +2187,10 @@ impl Client {
     pub fn text_pronunciation(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::TEXT_PRONUNCIATION, body)
     }
+    pub fn image_batch_status(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::IMAGE_BATCH_STATUS, body)
+    }
+    pub fn image_batch_result(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::IMAGE_BATCH_RESULT, body)
+    }
 }

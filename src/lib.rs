@@ -366,12 +366,32 @@ impl Client {
             }
         }
 
-        let mut url = format!("{}{}", self.base_url, service.endpoint);
+        let mut endpoint = service.endpoint.to_string();
+        let mut query_fields: Vec<&Field> = match &body.content {
+            Content::Form(fields) => fields.iter().collect(),
+            _ => Vec::new(),
+        };
+        while let Some(open) = endpoint.find('{') {
+            let close = match endpoint[open..].find('}') {
+                Some(i) => open + i,
+                None => break,
+            };
+            let name = endpoint[open + 1..close].to_string();
+            let value = match query_fields.iter().position(|f| f.name == name) {
+                Some(i) => String::from_utf8_lossy(&query_fields.remove(i).value).into_owned(),
+                None => String::new(),
+            };
+            if value.is_empty() || value.len() > 128 || !value.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+                return invalid(format!("{} is required and must be a plain identifier", name));
+            }
+            endpoint.replace_range(open..=close, &value);
+        }
+        let mut url = format!("{}{}", self.base_url, endpoint);
         let mut payload: Vec<u8> = Vec::new();
         if is_get {
             match &body.content {
                 Content::Json(_) => return invalid(format!("{} takes query fields (Body::form)", service.name)),
-                Content::Form(fields) => url.push_str(&query_string(fields)?),
+                Content::Form(_) => url.push_str(&query_string(&query_fields)?),
                 Content::None => {}
             }
         } else if service.body == BodyKind::Json {
@@ -596,7 +616,7 @@ fn percent_encode(input: &str) -> String {
     out
 }
 
-fn query_string(fields: &[Field]) -> Result<String, Error> {
+fn query_string(fields: &[&Field]) -> Result<String, Error> {
     let mut out = String::new();
     for f in fields {
         if !f.filename.is_empty() {
