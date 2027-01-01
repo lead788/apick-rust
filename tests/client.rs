@@ -68,11 +68,11 @@ fn api_code(e: Error) -> String {
 
 #[test]
 fn service_list_is_complete_and_unique() {
-    assert_eq!(ALL.len(), 730);
+    assert_eq!(ALL.len(), 756);
     let mut names: Vec<&str> = ALL.iter().map(|s| s.name).collect();
     names.sort_unstable();
     names.dedup();
-    assert_eq!(names.len(), 730);
+    assert_eq!(names.len(), 756);
 }
 
 #[test]

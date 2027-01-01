@@ -46,6 +46,8 @@ pub static COURT_AUCTION_CHANGES: ServiceDef = ServiceDef { name: "courtAuctionC
 pub static COURT_AUCTION_PHOTOS: ServiceDef = ServiceDef { name: "courtAuctionPhotos", endpoint: "/rest/court_auction_photos", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static COURT_AUCTION_DOCS: ServiceDef = ServiceDef { name: "courtAuctionDocs", endpoint: "/rest/court_auction_docs", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static COURT_AUCTION_DOCS_STATUS: ServiceDef = ServiceDef { name: "courtAuctionDocsStatus", endpoint: "/rest/court_auction_docs/status", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
+pub static COURT_AUCTION_APPRAISAL: ServiceDef = ServiceDef { name: "courtAuctionAppraisal", endpoint: "/rest/court_auction_appraisal", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static COURT_AUCTION_APPRAISAL_STATUS: ServiceDef = ServiceDef { name: "courtAuctionAppraisalStatus", endpoint: "/rest/court_auction_appraisal/status", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
 pub static COURT_AUCTION_JOB: ServiceDef = ServiceDef { name: "courtAuctionJob", endpoint: "/rest/court_auction_jobs/{jobId}", method: Method::Get, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
 pub static COURT_AUCTION_JOB_FILE: ServiceDef = ServiceDef { name: "courtAuctionJobFile", endpoint: "/rest/court_auction_jobs/{jobId}/file", method: Method::Get, body: BodyKind::Form, output: OutputKind::Binary, timeout_ms: 120000, filename: Some("court_auction_file") };
 pub static BID_NOTICE: ServiceDef = ServiceDef { name: "bidNotice", endpoint: "/rest/bid_notice", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
@@ -56,6 +58,7 @@ pub static DART_FINANCIALS: ServiceDef = ServiceDef { name: "dartFinancials", en
 pub static RTMS_TRADE: ServiceDef = ServiceDef { name: "rtmsTrade", endpoint: "/rest/rtms_trade", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
 pub static RTMS_RENT: ServiceDef = ServiceDef { name: "rtmsRent", endpoint: "/rest/rtms_rent", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
 pub static REGISTRY_DOC_VERIFY: ServiceDef = ServiceDef { name: "registryDocVerify", endpoint: "/rest/registry_doc_verify", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static REGISTRY_PDF_PARSE: ServiceDef = ServiceDef { name: "registryPdfParse", endpoint: "/rest/registry_pdf_parse", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 65000, filename: None };
 pub static CORP_FINANCE: ServiceDef = ServiceDef { name: "corpFinance", endpoint: "/rest/corp_finance", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static BUILDING_REGISTER: ServiceDef = ServiceDef { name: "buildingRegister", endpoint: "/rest/bldrgst", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static APP_REVIEWS: ServiceDef = ServiceDef { name: "appReviews", endpoint: "/rest/app_reviews", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -63,6 +66,22 @@ pub static VEHICLE_EMISSION: ServiceDef = ServiceDef { name: "vehicleEmission", 
 pub static EXCHANGE_RATE: ServiceDef = ServiceDef { name: "exchangeRate", endpoint: "/rest/exchange_rate", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 25000, filename: None };
 pub static VEHICLE_RECALL: ServiceDef = ServiceDef { name: "vehicleRecall", endpoint: "/rest/vehicle_recall", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
 pub static HIPASS_UNPAID: ServiceDef = ServiceDef { name: "hipassUnpaid", endpoint: "/rest/hipass_unpaid", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static BUILDING_USE_CHECK: ServiceDef = ServiceDef { name: "buildingUseCheck", endpoint: "/rest/building_use_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
+pub static REGISTRY_OWNER_MATCH: ServiceDef = ServiceDef { name: "registryOwnerMatch", endpoint: "/rest/registry_owner_match", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static REGISTRY_SECURED_RIGHTS: ServiceDef = ServiceDef { name: "registrySecuredRights", endpoint: "/rest/registry_secured_rights", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static REGISTRY_RESTRICTIONS: ServiceDef = ServiceDef { name: "registryRestrictions", endpoint: "/rest/registry_restrictions", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static JEONSE_REGISTRY_CHECK: ServiceDef = ServiceDef { name: "jeonseRegistryCheck", endpoint: "/rest/pkg_jeonse_registry_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
+pub static DEBARRED_CHECK: ServiceDef = ServiceDef { name: "debarredCheck", endpoint: "/rest/debarred_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static VEHICLE_FLOOD_CHECK: ServiceDef = ServiceDef { name: "vehicleFloodCheck", endpoint: "/rest/vehicle_flood_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
+pub static VEHICLE_RECALL_CHECK: ServiceDef = ServiceDef { name: "vehicleRecallCheck", endpoint: "/rest/vehicle_recall_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static USED_CAR_CHECK: ServiceDef = ServiceDef { name: "usedCarCheck", endpoint: "/rest/pkg_used_car_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static REGISTRY_TRUST_CHECK: ServiceDef = ServiceDef { name: "registryTrustCheck", endpoint: "/rest/registry_trust_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static REGISTRY_SHARED_OWNERSHIP: ServiceDef = ServiceDef { name: "registrySharedOwnership", endpoint: "/rest/registry_shared_ownership", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
+pub static BUILDING_AGE_CHECK: ServiceDef = ServiceDef { name: "buildingAgeCheck", endpoint: "/rest/building_age_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
+pub static BIZ_ACTIVE_CHECK: ServiceDef = ServiceDef { name: "bizActiveCheck", endpoint: "/rest/biz_active_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
+pub static BIZ_CEO_MATCH: ServiceDef = ServiceDef { name: "bizCeoMatch", endpoint: "/rest/biz_ceo_match", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
+pub static PARTNER_ONBOARDING_CHECK: ServiceDef = ServiceDef { name: "partnerOnboardingCheck", endpoint: "/rest/pkg_partner_onboarding", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
+pub static SALE_REGISTRY_CHECK: ServiceDef = ServiceDef { name: "saleRegistryCheck", endpoint: "/rest/pkg_sale_registry_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
 pub static VEHICLE_TAX_CALC: ServiceDef = ServiceDef { name: "vehicleTaxCalc", endpoint: "/rest/vehicle_tax_calc", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 15000, filename: None };
 pub static GEO_STANDARDIZE: ServiceDef = ServiceDef { name: "geoStandardize", endpoint: "/rest/geo_standardize", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static GEO_BATCH_GEOCODE: ServiceDef = ServiceDef { name: "geoBatchGeocode", endpoint: "/rest/geo_batch_geocode", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -145,6 +164,7 @@ pub static REQUEST_NPS_MEMBER_CERT: ServiceDef = ServiceDef { name: "requestNpsM
 pub static REQUEST_NPS_PAID_CERT: ServiceDef = ServiceDef { name: "requestNpsPaidCert", endpoint: "/rest/req_nps_paid_cert", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_NPS_CONTRIBUTION_UNPAID_CERT: ServiceDef = ServiceDef { name: "requestNpsContributionUnpaidCert", endpoint: "/rest/req_nps_contribution_unpaid_cert", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_DRIVING_LICENSE: ServiceDef = ServiceDef { name: "requestDrivingLicense", endpoint: "/rest/req_driving_license", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_DRIVING_LICENSE_VALID: ServiceDef = ServiceDef { name: "requestDrivingLicenseValid", endpoint: "/rest/req_driving_license_valid", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_HEALTH_CHECKUP: ServiceDef = ServiceDef { name: "requestHealthCheckup", endpoint: "/rest/req_health_checkup", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_CASH_RECEIPT_DEDUCTION: ServiceDef = ServiceDef { name: "requestCashReceiptDeduction", endpoint: "/rest/req_cash_receipt_deduction", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_TAX_RETURN_HISTORY: ServiceDef = ServiceDef { name: "requestTaxReturnHistory", endpoint: "/rest/req_tax_return_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -160,8 +180,11 @@ pub static REQUEST_FINANCIAL_STATEMENT_CERT: ServiceDef = ServiceDef { name: "re
 pub static REQUEST_CLOSURE_CERT: ServiceDef = ServiceDef { name: "requestClosureCert", endpoint: "/rest/req_closure_cert", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
 pub static REQUEST_RESIDENT_REGISTRATION: ServiceDef = ServiceDef { name: "requestResidentRegistration", endpoint: "/rest/req_resident_registration", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_RESIDENT_REGISTRATION_CHO: ServiceDef = ServiceDef { name: "requestResidentRegistrationCho", endpoint: "/rest/req_resident_registration_cho", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_GOV24_BUNDLE: ServiceDef = ServiceDef { name: "requestGov24Bundle", endpoint: "/rest/req_gov24_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_VEHICLE_REGISTER_DOC: ServiceDef = ServiceDef { name: "requestVehicleRegisterDoc", endpoint: "/rest/req_vehicle_register_doc", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_NPS_BUNDLE: ServiceDef = ServiceDef { name: "requestNpsBundle", endpoint: "/rest/req_nps_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_HOMETAX_BUNDLE: ServiceDef = ServiceDef { name: "requestHometaxBundle", endpoint: "/rest/req_hometax_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static REQUEST_HOMETAX_BIZ_BUNDLE: ServiceDef = ServiceDef { name: "requestHometaxBizBundle", endpoint: "/rest/req_hometax_biz_bundle", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
 pub static REQUEST_EFINE_LICENSE_INFO: ServiceDef = ServiceDef { name: "requestEfineLicenseInfo", endpoint: "/rest/req_efine_license_info", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_EFINE_PENALTY_POINTS: ServiceDef = ServiceDef { name: "requestEfinePenaltyPoints", endpoint: "/rest/req_efine_penalty_points", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_EFINE_LICENSE_SUSPENSION: ServiceDef = ServiceDef { name: "requestEfineLicenseSuspension", endpoint: "/rest/req_efine_license_suspension", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -218,26 +241,6 @@ pub static FIRECRAWL_LLMSTXT: ServiceDef = ServiceDef { name: "firecrawlLlmstxt"
 pub static FIRECRAWL_DEEP_RESEARCH: ServiceDef = ServiceDef { name: "firecrawlDeepResearch", endpoint: "/rest/v2/deep-research", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 200000, filename: None };
 pub static JINA_READER_POST: ServiceDef = ServiceDef { name: "jinaReaderPost", endpoint: "/rest/r", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 90000, filename: None };
 pub static JINA_DEEP_SEARCH: ServiceDef = ServiceDef { name: "jinaDeepSearch", endpoint: "/rest/deepsearch/v1/chat/completions", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 200000, filename: None };
-pub static COURT_AUCTION_APPRAISAL: ServiceDef = ServiceDef { name: "courtAuctionAppraisal", endpoint: "/rest/court_auction_appraisal", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static COURT_AUCTION_APPRAISAL_STATUS: ServiceDef = ServiceDef { name: "courtAuctionAppraisalStatus", endpoint: "/rest/court_auction_appraisal/status", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 20000, filename: None };
-pub static REGISTRY_PDF_PARSE: ServiceDef = ServiceDef { name: "registryPdfParse", endpoint: "/rest/registry_pdf_parse", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 65000, filename: None };
-pub static BUILDING_USE_CHECK: ServiceDef = ServiceDef { name: "buildingUseCheck", endpoint: "/rest/building_use_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
-pub static REGISTRY_OWNER_MATCH: ServiceDef = ServiceDef { name: "registryOwnerMatch", endpoint: "/rest/registry_owner_match", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static REGISTRY_SECURED_RIGHTS: ServiceDef = ServiceDef { name: "registrySecuredRights", endpoint: "/rest/registry_secured_rights", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static REGISTRY_RESTRICTIONS: ServiceDef = ServiceDef { name: "registryRestrictions", endpoint: "/rest/registry_restrictions", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static JEONSE_REGISTRY_CHECK: ServiceDef = ServiceDef { name: "jeonseRegistryCheck", endpoint: "/rest/pkg_jeonse_registry_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
-pub static DEBARRED_CHECK: ServiceDef = ServiceDef { name: "debarredCheck", endpoint: "/rest/debarred_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static VEHICLE_FLOOD_CHECK: ServiceDef = ServiceDef { name: "vehicleFloodCheck", endpoint: "/rest/vehicle_flood_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
-pub static VEHICLE_RECALL_CHECK: ServiceDef = ServiceDef { name: "vehicleRecallCheck", endpoint: "/rest/vehicle_recall_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
-pub static USED_CAR_CHECK: ServiceDef = ServiceDef { name: "usedCarCheck", endpoint: "/rest/pkg_used_car_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 60000, filename: None };
-pub static REGISTRY_TRUST_CHECK: ServiceDef = ServiceDef { name: "registryTrustCheck", endpoint: "/rest/registry_trust_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static REGISTRY_SHARED_OWNERSHIP: ServiceDef = ServiceDef { name: "registrySharedOwnership", endpoint: "/rest/registry_shared_ownership", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 30000, filename: None };
-pub static BUILDING_AGE_CHECK: ServiceDef = ServiceDef { name: "buildingAgeCheck", endpoint: "/rest/building_age_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
-pub static BIZ_ACTIVE_CHECK: ServiceDef = ServiceDef { name: "bizActiveCheck", endpoint: "/rest/biz_active_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
-pub static BIZ_CEO_MATCH: ServiceDef = ServiceDef { name: "bizCeoMatch", endpoint: "/rest/biz_ceo_match", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
-pub static PARTNER_ONBOARDING_CHECK: ServiceDef = ServiceDef { name: "partnerOnboardingCheck", endpoint: "/rest/pkg_partner_onboarding", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
-pub static SALE_REGISTRY_CHECK: ServiceDef = ServiceDef { name: "saleRegistryCheck", endpoint: "/rest/pkg_sale_registry_check", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 45000, filename: None };
-pub static REQUEST_DRIVING_LICENSE_VALID: ServiceDef = ServiceDef { name: "requestDrivingLicenseValid", endpoint: "/rest/req_driving_license_valid", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static PUBLIC_PRICE: ServiceDef = ServiceDef { name: "publicPrice", endpoint: "/rest/public_price", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 63000, filename: None };
 pub static COURT_AUCTION_ADDRESS: ServiceDef = ServiceDef { name: "courtAuctionAddress", endpoint: "/rest/court_auction_address", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static COURT_AUCTION_ESTIMATE: ServiceDef = ServiceDef { name: "courtAuctionEstimate", endpoint: "/rest/court_auction_estimate", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 30000, filename: None };
@@ -254,6 +257,7 @@ pub static COURT_AUCTION_COMPARE: ServiceDef = ServiceDef { name: "courtAuctionC
 pub static COURT_AUCTION_INVESTMENT: ServiceDef = ServiceDef { name: "courtAuctionInvestment", endpoint: "/rest/court_auction_investment", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 30000, filename: None };
 pub static COURT_AUCTION_MARKET_REPORT: ServiceDef = ServiceDef { name: "courtAuctionMarketReport", endpoint: "/rest/court_auction_market_report", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 85000, filename: None };
 pub static GEOCODE: ServiceDef = ServiceDef { name: "geocode", endpoint: "/rest/geocode", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 55000, filename: None };
+pub static BIZ_SEARCH_PRO: ServiceDef = ServiceDef { name: "bizSearchPro", endpoint: "/rest/biz_search_pro", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 33000, filename: None };
 pub static BIZ_SEARCH_MARKETING: ServiceDef = ServiceDef { name: "bizSearchMarketing", endpoint: "/rest/biz_search_marketing", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 33000, filename: None };
 pub static BIZ_SEARCH_MOBILE: ServiceDef = ServiceDef { name: "bizSearchMobile", endpoint: "/rest/biz_search_mobile", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 33000, filename: None };
 pub static BIZ_SEARCH_EMAIL: ServiceDef = ServiceDef { name: "bizSearchEmail", endpoint: "/rest/biz_search_email", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 33000, filename: None };
@@ -350,6 +354,7 @@ pub static CAR_MARKET_TREND: ServiceDef = ServiceDef { name: "carMarketTrend", e
 pub static APT_SCHOOL: ServiceDef = ServiceDef { name: "aptSchool", endpoint: "/rest/apt_school", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 100000, filename: None };
 pub static COMMERCIAL_ZONE: ServiceDef = ServiceDef { name: "commercialZone", endpoint: "/rest/commercial_zone", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 130000, filename: None };
 pub static AUCTION_INSIGHT: ServiceDef = ServiceDef { name: "auctionInsight", endpoint: "/rest/auction_insight", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 130000, filename: None };
+pub static CALL_API: ServiceDef = ServiceDef { name: "callApi", endpoint: "/rest/", method: Method::Post, body: BodyKind::Json, output: OutputKind::Auto, timeout_ms: 120000, filename: Some("apick_result") };
 pub static REQUEST_NHIS_PREMIUM_ARREARS_CHECK: ServiceDef = ServiceDef { name: "requestNhisPremiumArrearsCheck", endpoint: "/rest/req_nhis_premium_arrears_check", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_VEHICLE_STATUS_CHECK: ServiceDef = ServiceDef { name: "requestVehicleStatusCheck", endpoint: "/rest/req_vehicle_status_check", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_VEHICLE_COMMERCIAL_CHECK: ServiceDef = ServiceDef { name: "requestVehicleCommercialCheck", endpoint: "/rest/req_vehicle_commercial_check", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -423,7 +428,6 @@ pub static BIZ_AREA_COMPARE: ServiceDef = ServiceDef { name: "bizAreaCompare", e
 pub static BIZ_NEW_STORES_CHECK: ServiceDef = ServiceDef { name: "bizNewStoresCheck", endpoint: "/rest/biz_new_stores_check", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static TOLL_FARE: ServiceDef = ServiceDef { name: "tollFare", endpoint: "/rest/toll_fare", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static CHARGING_STATION: ServiceDef = ServiceDef { name: "chargingStation", endpoint: "/rest/charging_station", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
-pub static FUEL_PRICE: ServiceDef = ServiceDef { name: "fuelPrice", endpoint: "/rest/fuel_price", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static CORP_OUTLINE_LOOKUP: ServiceDef = ServiceDef { name: "corpOutlineLookup", endpoint: "/rest/corp_outline_lookup", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static BIZ_LICENSE_LOOKUP: ServiceDef = ServiceDef { name: "bizLicenseLookup", endpoint: "/rest/biz_license_lookup", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static BID_CONTRACT_LOOKUP: ServiceDef = ServiceDef { name: "bidContractLookup", endpoint: "/rest/bid_contract_lookup", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -451,7 +455,22 @@ pub static DOC_STRUCT: ServiceDef = ServiceDef { name: "docStruct", endpoint: "/
 pub static TRANSFER1WON: ServiceDef = ServiceDef { name: "transfer1won", endpoint: "/rest/transfer_1won", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 65000, filename: None };
 pub static ACCOUNT_REALNAME: ServiceDef = ServiceDef { name: "accountRealname", endpoint: "/rest/account_realname", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 65000, filename: None };
 pub static BANK_CODE: ServiceDef = ServiceDef { name: "bankCode", endpoint: "/rest/bank_code", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
-pub static CRYPTO_MARKET: ServiceDef = ServiceDef { name: "cryptoMarket", endpoint: "/rest/crypto_market", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static SEOMIN_LOAN_PRODUCTS: ServiceDef = ServiceDef { name: "seominLoanProducts", endpoint: "/rest/seomin_loan_products", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static FUND_PRODUCTS: ServiceDef = ServiceDef { name: "fundProducts", endpoint: "/rest/fund_products", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static DISCLOSURE_INFO: ServiceDef = ServiceDef { name: "disclosureInfo", endpoint: "/rest/disclosure_info", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static STOCK_ISSUANCE: ServiceDef = ServiceDef { name: "stockIssuance", endpoint: "/rest/stock_issuance", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static GOVERNANCE_DISCLOSURE: ServiceDef = ServiceDef { name: "governanceDisclosure", endpoint: "/rest/governance_disclosure", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static MARKET_OTHER_DISCLOSURE: ServiceDef = ServiceDef { name: "marketOtherDisclosure", endpoint: "/rest/market_other_disclosure", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static RETIREMENT_PENSION_PRODUCTS: ServiceDef = ServiceDef { name: "retirementPensionProducts", endpoint: "/rest/retirement_pension_products", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static VARIABLE_INSURANCE_PRODUCTS: ServiceDef = ServiceDef { name: "variableInsuranceProducts", endpoint: "/rest/variable_insurance_products", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static MARKET_STATISTICS: ServiceDef = ServiceDef { name: "marketStatistics", endpoint: "/rest/market_statistics", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static DERIVATIVE_STATISTICS: ServiceDef = ServiceDef { name: "derivativeStatistics", endpoint: "/rest/derivative_statistics", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static TRADE_FX_RATE: ServiceDef = ServiceDef { name: "tradeFxRate", endpoint: "/rest/trade_fx_rate", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static RENT_LOAN_RATE: ServiceDef = ServiceDef { name: "rentLoanRate", endpoint: "/rest/rent_loan_rate", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static RENT_LOAN_RATE_BY_SEGMENT: ServiceDef = ServiceDef { name: "rentLoanRateBySegment", endpoint: "/rest/rent_loan_rate_by_segment", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static U_LOAN_RATE: ServiceDef = ServiceDef { name: "uLoanRate", endpoint: "/rest/u_loan_rate", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static MORTGAGE_SALES_BY_REGION: ServiceDef = ServiceDef { name: "mortgageSalesByRegion", endpoint: "/rest/mortgage_sales_by_region", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
+pub static CORP_FINANCIAL_STATEMENTS: ServiceDef = ServiceDef { name: "corpFinancialStatements", endpoint: "/rest/corp_financial_statements", method: Method::Post, body: BodyKind::Json, output: OutputKind::Json, timeout_ms: 60000, filename: None };
 pub static LOAN_INTEREST_RATE: ServiceDef = ServiceDef { name: "loanInterestRate", endpoint: "/rest/loan_interest_rate", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static INTL_INTEREST_RATE: ServiceDef = ServiceDef { name: "intlInterestRate", endpoint: "/rest/intl_interest_rate", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static IDENTI_CARD1: ServiceDef = ServiceDef { name: "identiCard1", endpoint: "/rest/identi_card/1", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 55000, filename: None };
@@ -558,12 +577,18 @@ pub static REQUEST_SHINHAN_BIZ_CARD_LIMIT: ServiceDef = ServiceDef { name: "requ
 pub static REQUEST_LOTTECARD_BIZ_CARD_LIST: ServiceDef = ServiceDef { name: "requestLottecardBizCardList", endpoint: "/rest/req_lottecard_biz_card_list", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_LOTTECARD_BIZ_TRANSACTION_HISTORY: ServiceDef = ServiceDef { name: "requestLottecardBizTransactionHistory", endpoint: "/rest/req_lottecard_biz_transaction_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_LOTTECARD_BIZ_CARD_LIMIT: ServiceDef = ServiceDef { name: "requestLottecardBizCardLimit", endpoint: "/rest/req_lottecard_biz_card_limit", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_SAMSUNGCARD_BIZ_CARD_LIST: ServiceDef = ServiceDef { name: "requestSamsungcardBizCardList", endpoint: "/rest/req_samsungcard_biz_card_list", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_SAMSUNGCARD_BIZ_TRANSACTION_HISTORY: ServiceDef = ServiceDef { name: "requestSamsungcardBizTransactionHistory", endpoint: "/rest/req_samsungcard_biz_transaction_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_SAMSUNGCARD_BIZ_CARD_LIMIT: ServiceDef = ServiceDef { name: "requestSamsungcardBizCardLimit", endpoint: "/rest/req_samsungcard_biz_card_limit", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_WOORICARD_BIZ_CARD_LIST: ServiceDef = ServiceDef { name: "requestWooricardBizCardList", endpoint: "/rest/req_wooricard_biz_card_list", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_WOORICARD_BIZ_TRANSACTION_HISTORY: ServiceDef = ServiceDef { name: "requestWooricardBizTransactionHistory", endpoint: "/rest/req_wooricard_biz_transaction_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_WOORICARD_BIZ_CARD_LIMIT: ServiceDef = ServiceDef { name: "requestWooricardBizCardLimit", endpoint: "/rest/req_wooricard_biz_card_limit", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_NHCARD_BIZ_CARD_LIST: ServiceDef = ServiceDef { name: "requestNhcardBizCardList", endpoint: "/rest/req_nhcard_biz_card_list", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_NHCARD_BIZ_TRANSACTION_HISTORY: ServiceDef = ServiceDef { name: "requestNhcardBizTransactionHistory", endpoint: "/rest/req_nhcard_biz_transaction_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_NHCARD_BIZ_CARD_LIMIT: ServiceDef = ServiceDef { name: "requestNhcardBizCardLimit", endpoint: "/rest/req_nhcard_biz_card_limit", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_HYUNDAICARD_BIZ_CARD_LIST: ServiceDef = ServiceDef { name: "requestHyundaicardBizCardList", endpoint: "/rest/req_hyundaicard_biz_card_list", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_HYUNDAICARD_BIZ_TRANSACTION_HISTORY: ServiceDef = ServiceDef { name: "requestHyundaicardBizTransactionHistory", endpoint: "/rest/req_hyundaicard_biz_transaction_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static REQUEST_HYUNDAICARD_BIZ_CARD_LIMIT: ServiceDef = ServiceDef { name: "requestHyundaicardBizCardLimit", endpoint: "/rest/req_hyundaicard_biz_card_limit", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_WOORI_BIZ_ACCOUNT_LIST: ServiceDef = ServiceDef { name: "requestWooriBizAccountList", endpoint: "/rest/req_woori_biz_account_list", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_WOORI_BIZ_TRANSACTION_HISTORY: ServiceDef = ServiceDef { name: "requestWooriBizTransactionHistory", endpoint: "/rest/req_woori_biz_transaction_history", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static REQUEST_WOORI_BIZ_ACCOUNT_DETAIL: ServiceDef = ServiceDef { name: "requestWooriBizAccountDetail", endpoint: "/rest/req_woori_biz_account_detail", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
@@ -697,6 +722,7 @@ pub static IP_HISTORY: ServiceDef = ServiceDef { name: "ipHistory", endpoint: "/
 pub static URL_HTML: ServiceDef = ServiceDef { name: "urlHtml", endpoint: "/rest/url_html", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 80000, filename: None };
 pub static URL_SIMILARITY: ServiceDef = ServiceDef { name: "urlSimilarity", endpoint: "/rest/url_similarity", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 80000, filename: None };
 pub static GOOGLE_LENS_SEARCH: ServiceDef = ServiceDef { name: "googleLensSearch", endpoint: "/rest/google_lens_search", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 40000, filename: None };
+pub static CRAWL_YOUTUBE: ServiceDef = ServiceDef { name: "crawlYoutube", endpoint: "/rest/crawl_youtube", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 50000, filename: None };
 pub static URL_TO_MARKDOWN: ServiceDef = ServiceDef { name: "urlToMarkdown", endpoint: "/rest/url_to_markdown", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 90000, filename: None };
 pub static WEB_CAPTURE_EXTRACT: ServiceDef = ServiceDef { name: "webCaptureExtract", endpoint: "/rest/web_capture_extract", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 90000, filename: None };
 pub static STT: ServiceDef = ServiceDef { name: "stt", endpoint: "/rest/stt", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 605000, filename: None };
@@ -727,12 +753,12 @@ pub static FACE_DETECTION: ServiceDef = ServiceDef { name: "faceDetection", endp
 pub static KYC_VERIFY: ServiceDef = ServiceDef { name: "kycVerify", endpoint: "/rest/kyc_verify", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 95000, filename: None };
 pub static LLM_MODELS: ServiceDef = ServiceDef { name: "llmModels", endpoint: "/rest/llm/models", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static LLM_CHAT: ServiceDef = ServiceDef { name: "llmChat", endpoint: "/rest/llm/chat", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 620000, filename: None };
-pub static LLM_SESSIONS: ServiceDef = ServiceDef { name: "llmSessions", endpoint: "/rest/llm/sessions/create", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
-pub static TEXT_PRONUNCIATION: ServiceDef = ServiceDef { name: "textPronunciation", endpoint: "/rest/llm/text_pronunciation", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 140000, filename: None };
 pub static IMAGE_BATCH_STATUS: ServiceDef = ServiceDef { name: "imageBatchStatus", endpoint: "/rest/image-generation/jobs/{job_id}", method: Method::Get, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
 pub static IMAGE_BATCH_RESULT: ServiceDef = ServiceDef { name: "imageBatchResult", endpoint: "/rest/image-generation/jobs/{job_id}/images/{index}", method: Method::Get, body: BodyKind::Form, output: OutputKind::Auto, timeout_ms: 35000, filename: Some("image_batch_result") };
+pub static LLM_SESSIONS: ServiceDef = ServiceDef { name: "llmSessions", endpoint: "/rest/llm/sessions/create", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 35000, filename: None };
+pub static TEXT_PRONUNCIATION: ServiceDef = ServiceDef { name: "textPronunciation", endpoint: "/rest/llm/text_pronunciation", method: Method::Post, body: BodyKind::Form, output: OutputKind::Json, timeout_ms: 140000, filename: None };
 
-pub static ALL: [&ServiceDef; 730] = [
+pub static ALL: [&ServiceDef; 756] = [
     &BUSINESS_DETAILS,
     &VENTURE_BUSINESS,
     &ECOMMERCE_REGISTRATION,
@@ -778,6 +804,8 @@ pub static ALL: [&ServiceDef; 730] = [
     &COURT_AUCTION_PHOTOS,
     &COURT_AUCTION_DOCS,
     &COURT_AUCTION_DOCS_STATUS,
+    &COURT_AUCTION_APPRAISAL,
+    &COURT_AUCTION_APPRAISAL_STATUS,
     &COURT_AUCTION_JOB,
     &COURT_AUCTION_JOB_FILE,
     &BID_NOTICE,
@@ -788,6 +816,7 @@ pub static ALL: [&ServiceDef; 730] = [
     &RTMS_TRADE,
     &RTMS_RENT,
     &REGISTRY_DOC_VERIFY,
+    &REGISTRY_PDF_PARSE,
     &CORP_FINANCE,
     &BUILDING_REGISTER,
     &APP_REVIEWS,
@@ -795,6 +824,22 @@ pub static ALL: [&ServiceDef; 730] = [
     &EXCHANGE_RATE,
     &VEHICLE_RECALL,
     &HIPASS_UNPAID,
+    &BUILDING_USE_CHECK,
+    &REGISTRY_OWNER_MATCH,
+    &REGISTRY_SECURED_RIGHTS,
+    &REGISTRY_RESTRICTIONS,
+    &JEONSE_REGISTRY_CHECK,
+    &DEBARRED_CHECK,
+    &VEHICLE_FLOOD_CHECK,
+    &VEHICLE_RECALL_CHECK,
+    &USED_CAR_CHECK,
+    &REGISTRY_TRUST_CHECK,
+    &REGISTRY_SHARED_OWNERSHIP,
+    &BUILDING_AGE_CHECK,
+    &BIZ_ACTIVE_CHECK,
+    &BIZ_CEO_MATCH,
+    &PARTNER_ONBOARDING_CHECK,
+    &SALE_REGISTRY_CHECK,
     &VEHICLE_TAX_CALC,
     &GEO_STANDARDIZE,
     &GEO_BATCH_GEOCODE,
@@ -877,6 +922,7 @@ pub static ALL: [&ServiceDef; 730] = [
     &REQUEST_NPS_PAID_CERT,
     &REQUEST_NPS_CONTRIBUTION_UNPAID_CERT,
     &REQUEST_DRIVING_LICENSE,
+    &REQUEST_DRIVING_LICENSE_VALID,
     &REQUEST_HEALTH_CHECKUP,
     &REQUEST_CASH_RECEIPT_DEDUCTION,
     &REQUEST_TAX_RETURN_HISTORY,
@@ -892,8 +938,11 @@ pub static ALL: [&ServiceDef; 730] = [
     &REQUEST_CLOSURE_CERT,
     &REQUEST_RESIDENT_REGISTRATION,
     &REQUEST_RESIDENT_REGISTRATION_CHO,
+    &REQUEST_GOV24_BUNDLE,
     &REQUEST_VEHICLE_REGISTER_DOC,
     &REQUEST_NPS_BUNDLE,
+    &REQUEST_HOMETAX_BUNDLE,
+    &REQUEST_HOMETAX_BIZ_BUNDLE,
     &REQUEST_EFINE_LICENSE_INFO,
     &REQUEST_EFINE_PENALTY_POINTS,
     &REQUEST_EFINE_LICENSE_SUSPENSION,
@@ -950,26 +999,6 @@ pub static ALL: [&ServiceDef; 730] = [
     &FIRECRAWL_DEEP_RESEARCH,
     &JINA_READER_POST,
     &JINA_DEEP_SEARCH,
-    &COURT_AUCTION_APPRAISAL,
-    &COURT_AUCTION_APPRAISAL_STATUS,
-    &REGISTRY_PDF_PARSE,
-    &BUILDING_USE_CHECK,
-    &REGISTRY_OWNER_MATCH,
-    &REGISTRY_SECURED_RIGHTS,
-    &REGISTRY_RESTRICTIONS,
-    &JEONSE_REGISTRY_CHECK,
-    &DEBARRED_CHECK,
-    &VEHICLE_FLOOD_CHECK,
-    &VEHICLE_RECALL_CHECK,
-    &USED_CAR_CHECK,
-    &REGISTRY_TRUST_CHECK,
-    &REGISTRY_SHARED_OWNERSHIP,
-    &BUILDING_AGE_CHECK,
-    &BIZ_ACTIVE_CHECK,
-    &BIZ_CEO_MATCH,
-    &PARTNER_ONBOARDING_CHECK,
-    &SALE_REGISTRY_CHECK,
-    &REQUEST_DRIVING_LICENSE_VALID,
     &PUBLIC_PRICE,
     &COURT_AUCTION_ADDRESS,
     &COURT_AUCTION_ESTIMATE,
@@ -986,6 +1015,7 @@ pub static ALL: [&ServiceDef; 730] = [
     &COURT_AUCTION_INVESTMENT,
     &COURT_AUCTION_MARKET_REPORT,
     &GEOCODE,
+    &BIZ_SEARCH_PRO,
     &BIZ_SEARCH_MARKETING,
     &BIZ_SEARCH_MOBILE,
     &BIZ_SEARCH_EMAIL,
@@ -1082,6 +1112,7 @@ pub static ALL: [&ServiceDef; 730] = [
     &APT_SCHOOL,
     &COMMERCIAL_ZONE,
     &AUCTION_INSIGHT,
+    &CALL_API,
     &REQUEST_NHIS_PREMIUM_ARREARS_CHECK,
     &REQUEST_VEHICLE_STATUS_CHECK,
     &REQUEST_VEHICLE_COMMERCIAL_CHECK,
@@ -1155,7 +1186,6 @@ pub static ALL: [&ServiceDef; 730] = [
     &BIZ_NEW_STORES_CHECK,
     &TOLL_FARE,
     &CHARGING_STATION,
-    &FUEL_PRICE,
     &CORP_OUTLINE_LOOKUP,
     &BIZ_LICENSE_LOOKUP,
     &BID_CONTRACT_LOOKUP,
@@ -1183,7 +1213,22 @@ pub static ALL: [&ServiceDef; 730] = [
     &TRANSFER1WON,
     &ACCOUNT_REALNAME,
     &BANK_CODE,
-    &CRYPTO_MARKET,
+    &SEOMIN_LOAN_PRODUCTS,
+    &FUND_PRODUCTS,
+    &DISCLOSURE_INFO,
+    &STOCK_ISSUANCE,
+    &GOVERNANCE_DISCLOSURE,
+    &MARKET_OTHER_DISCLOSURE,
+    &RETIREMENT_PENSION_PRODUCTS,
+    &VARIABLE_INSURANCE_PRODUCTS,
+    &MARKET_STATISTICS,
+    &DERIVATIVE_STATISTICS,
+    &TRADE_FX_RATE,
+    &RENT_LOAN_RATE,
+    &RENT_LOAN_RATE_BY_SEGMENT,
+    &U_LOAN_RATE,
+    &MORTGAGE_SALES_BY_REGION,
+    &CORP_FINANCIAL_STATEMENTS,
     &LOAN_INTEREST_RATE,
     &INTL_INTEREST_RATE,
     &IDENTI_CARD1,
@@ -1290,12 +1335,18 @@ pub static ALL: [&ServiceDef; 730] = [
     &REQUEST_LOTTECARD_BIZ_CARD_LIST,
     &REQUEST_LOTTECARD_BIZ_TRANSACTION_HISTORY,
     &REQUEST_LOTTECARD_BIZ_CARD_LIMIT,
+    &REQUEST_SAMSUNGCARD_BIZ_CARD_LIST,
+    &REQUEST_SAMSUNGCARD_BIZ_TRANSACTION_HISTORY,
+    &REQUEST_SAMSUNGCARD_BIZ_CARD_LIMIT,
     &REQUEST_WOORICARD_BIZ_CARD_LIST,
     &REQUEST_WOORICARD_BIZ_TRANSACTION_HISTORY,
     &REQUEST_WOORICARD_BIZ_CARD_LIMIT,
     &REQUEST_NHCARD_BIZ_CARD_LIST,
     &REQUEST_NHCARD_BIZ_TRANSACTION_HISTORY,
     &REQUEST_NHCARD_BIZ_CARD_LIMIT,
+    &REQUEST_HYUNDAICARD_BIZ_CARD_LIST,
+    &REQUEST_HYUNDAICARD_BIZ_TRANSACTION_HISTORY,
+    &REQUEST_HYUNDAICARD_BIZ_CARD_LIMIT,
     &REQUEST_WOORI_BIZ_ACCOUNT_LIST,
     &REQUEST_WOORI_BIZ_TRANSACTION_HISTORY,
     &REQUEST_WOORI_BIZ_ACCOUNT_DETAIL,
@@ -1429,6 +1480,7 @@ pub static ALL: [&ServiceDef; 730] = [
     &URL_HTML,
     &URL_SIMILARITY,
     &GOOGLE_LENS_SEARCH,
+    &CRAWL_YOUTUBE,
     &URL_TO_MARKDOWN,
     &WEB_CAPTURE_EXTRACT,
     &STT,
@@ -1459,8 +1511,8 @@ pub static ALL: [&ServiceDef; 730] = [
     &KYC_VERIFY,
     &LLM_MODELS,
     &LLM_CHAT,
-    &LLM_SESSIONS,
-    &TEXT_PRONUNCIATION,
     &IMAGE_BATCH_STATUS,
     &IMAGE_BATCH_RESULT,
+    &LLM_SESSIONS,
+    &TEXT_PRONUNCIATION,
 ];

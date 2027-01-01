@@ -138,6 +138,12 @@ impl Client {
     pub fn court_auction_docs_status(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::COURT_AUCTION_DOCS_STATUS, body)
     }
+    pub fn court_auction_appraisal(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::COURT_AUCTION_APPRAISAL, body)
+    }
+    pub fn court_auction_appraisal_status(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::COURT_AUCTION_APPRAISAL_STATUS, body)
+    }
     pub fn court_auction_job(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::COURT_AUCTION_JOB, body)
     }
@@ -168,6 +174,9 @@ impl Client {
     pub fn registry_doc_verify(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REGISTRY_DOC_VERIFY, body)
     }
+    pub fn registry_pdf_parse(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REGISTRY_PDF_PARSE, body)
+    }
     pub fn corp_finance(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::CORP_FINANCE, body)
     }
@@ -188,6 +197,54 @@ impl Client {
     }
     pub fn hipass_unpaid(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::HIPASS_UNPAID, body)
+    }
+    pub fn building_use_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::BUILDING_USE_CHECK, body)
+    }
+    pub fn registry_owner_match(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REGISTRY_OWNER_MATCH, body)
+    }
+    pub fn registry_secured_rights(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REGISTRY_SECURED_RIGHTS, body)
+    }
+    pub fn registry_restrictions(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REGISTRY_RESTRICTIONS, body)
+    }
+    pub fn jeonse_registry_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::JEONSE_REGISTRY_CHECK, body)
+    }
+    pub fn debarred_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::DEBARRED_CHECK, body)
+    }
+    pub fn vehicle_flood_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::VEHICLE_FLOOD_CHECK, body)
+    }
+    pub fn vehicle_recall_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::VEHICLE_RECALL_CHECK, body)
+    }
+    pub fn used_car_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::USED_CAR_CHECK, body)
+    }
+    pub fn registry_trust_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REGISTRY_TRUST_CHECK, body)
+    }
+    pub fn registry_shared_ownership(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REGISTRY_SHARED_OWNERSHIP, body)
+    }
+    pub fn building_age_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::BUILDING_AGE_CHECK, body)
+    }
+    pub fn biz_active_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::BIZ_ACTIVE_CHECK, body)
+    }
+    pub fn biz_ceo_match(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::BIZ_CEO_MATCH, body)
+    }
+    pub fn partner_onboarding_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::PARTNER_ONBOARDING_CHECK, body)
+    }
+    pub fn sale_registry_check(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::SALE_REGISTRY_CHECK, body)
     }
     pub fn vehicle_tax_calc(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::VEHICLE_TAX_CALC, body)
@@ -435,6 +492,9 @@ impl Client {
     pub fn request_driving_license(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_DRIVING_LICENSE, body)
     }
+    pub fn request_driving_license_valid(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_DRIVING_LICENSE_VALID, body)
+    }
     pub fn request_health_checkup(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_HEALTH_CHECKUP, body)
     }
@@ -480,11 +540,20 @@ impl Client {
     pub fn request_resident_registration_cho(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_RESIDENT_REGISTRATION_CHO, body)
     }
+    pub fn request_gov24_bundle(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_GOV24_BUNDLE, body)
+    }
     pub fn request_vehicle_register_doc(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_VEHICLE_REGISTER_DOC, body)
     }
     pub fn request_nps_bundle(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_NPS_BUNDLE, body)
+    }
+    pub fn request_hometax_bundle(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_HOMETAX_BUNDLE, body)
+    }
+    pub fn request_hometax_biz_bundle(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_HOMETAX_BIZ_BUNDLE, body)
     }
     pub fn request_efine_license_info(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_EFINE_LICENSE_INFO, body)
@@ -654,66 +723,6 @@ impl Client {
     pub fn jina_deep_search(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::JINA_DEEP_SEARCH, body)
     }
-    pub fn court_auction_appraisal(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::COURT_AUCTION_APPRAISAL, body)
-    }
-    pub fn court_auction_appraisal_status(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::COURT_AUCTION_APPRAISAL_STATUS, body)
-    }
-    pub fn registry_pdf_parse(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REGISTRY_PDF_PARSE, body)
-    }
-    pub fn building_use_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::BUILDING_USE_CHECK, body)
-    }
-    pub fn registry_owner_match(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REGISTRY_OWNER_MATCH, body)
-    }
-    pub fn registry_secured_rights(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REGISTRY_SECURED_RIGHTS, body)
-    }
-    pub fn registry_restrictions(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REGISTRY_RESTRICTIONS, body)
-    }
-    pub fn jeonse_registry_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::JEONSE_REGISTRY_CHECK, body)
-    }
-    pub fn debarred_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::DEBARRED_CHECK, body)
-    }
-    pub fn vehicle_flood_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::VEHICLE_FLOOD_CHECK, body)
-    }
-    pub fn vehicle_recall_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::VEHICLE_RECALL_CHECK, body)
-    }
-    pub fn used_car_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::USED_CAR_CHECK, body)
-    }
-    pub fn registry_trust_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REGISTRY_TRUST_CHECK, body)
-    }
-    pub fn registry_shared_ownership(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REGISTRY_SHARED_OWNERSHIP, body)
-    }
-    pub fn building_age_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::BUILDING_AGE_CHECK, body)
-    }
-    pub fn biz_active_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::BIZ_ACTIVE_CHECK, body)
-    }
-    pub fn biz_ceo_match(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::BIZ_CEO_MATCH, body)
-    }
-    pub fn partner_onboarding_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::PARTNER_ONBOARDING_CHECK, body)
-    }
-    pub fn sale_registry_check(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::SALE_REGISTRY_CHECK, body)
-    }
-    pub fn request_driving_license_valid(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::REQUEST_DRIVING_LICENSE_VALID, body)
-    }
     pub fn public_price(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::PUBLIC_PRICE, body)
     }
@@ -761,6 +770,9 @@ impl Client {
     }
     pub fn geocode(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::GEOCODE, body)
+    }
+    pub fn biz_search_pro(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::BIZ_SEARCH_PRO, body)
     }
     pub fn biz_search_marketing(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::BIZ_SEARCH_MARKETING, body)
@@ -1050,6 +1062,9 @@ impl Client {
     pub fn auction_insight(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::AUCTION_INSIGHT, body)
     }
+    pub fn call_api(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::CALL_API, body)
+    }
     pub fn request_nhis_premium_arrears_check(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_NHIS_PREMIUM_ARREARS_CHECK, body)
     }
@@ -1269,9 +1284,6 @@ impl Client {
     pub fn charging_station(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::CHARGING_STATION, body)
     }
-    pub fn fuel_price(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::FUEL_PRICE, body)
-    }
     pub fn corp_outline_lookup(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::CORP_OUTLINE_LOOKUP, body)
     }
@@ -1353,8 +1365,53 @@ impl Client {
     pub fn bank_code(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::BANK_CODE, body)
     }
-    pub fn crypto_market(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::CRYPTO_MARKET, body)
+    pub fn seomin_loan_products(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::SEOMIN_LOAN_PRODUCTS, body)
+    }
+    pub fn fund_products(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::FUND_PRODUCTS, body)
+    }
+    pub fn disclosure_info(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::DISCLOSURE_INFO, body)
+    }
+    pub fn stock_issuance(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::STOCK_ISSUANCE, body)
+    }
+    pub fn governance_disclosure(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::GOVERNANCE_DISCLOSURE, body)
+    }
+    pub fn market_other_disclosure(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::MARKET_OTHER_DISCLOSURE, body)
+    }
+    pub fn retirement_pension_products(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::RETIREMENT_PENSION_PRODUCTS, body)
+    }
+    pub fn variable_insurance_products(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::VARIABLE_INSURANCE_PRODUCTS, body)
+    }
+    pub fn market_statistics(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::MARKET_STATISTICS, body)
+    }
+    pub fn derivative_statistics(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::DERIVATIVE_STATISTICS, body)
+    }
+    pub fn trade_fx_rate(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::TRADE_FX_RATE, body)
+    }
+    pub fn rent_loan_rate(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::RENT_LOAN_RATE, body)
+    }
+    pub fn rent_loan_rate_by_segment(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::RENT_LOAN_RATE_BY_SEGMENT, body)
+    }
+    pub fn u_loan_rate(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::U_LOAN_RATE, body)
+    }
+    pub fn mortgage_sales_by_region(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::MORTGAGE_SALES_BY_REGION, body)
+    }
+    pub fn corp_financial_statements(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::CORP_FINANCIAL_STATEMENTS, body)
     }
     pub fn loan_interest_rate(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::LOAN_INTEREST_RATE, body)
@@ -1674,6 +1731,15 @@ impl Client {
     pub fn request_lottecard_biz_card_limit(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_LOTTECARD_BIZ_CARD_LIMIT, body)
     }
+    pub fn request_samsungcard_biz_card_list(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_SAMSUNGCARD_BIZ_CARD_LIST, body)
+    }
+    pub fn request_samsungcard_biz_transaction_history(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_SAMSUNGCARD_BIZ_TRANSACTION_HISTORY, body)
+    }
+    pub fn request_samsungcard_biz_card_limit(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_SAMSUNGCARD_BIZ_CARD_LIMIT, body)
+    }
     pub fn request_wooricard_biz_card_list(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_WOORICARD_BIZ_CARD_LIST, body)
     }
@@ -1691,6 +1757,15 @@ impl Client {
     }
     pub fn request_nhcard_biz_card_limit(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_NHCARD_BIZ_CARD_LIMIT, body)
+    }
+    pub fn request_hyundaicard_biz_card_list(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_HYUNDAICARD_BIZ_CARD_LIST, body)
+    }
+    pub fn request_hyundaicard_biz_transaction_history(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_HYUNDAICARD_BIZ_TRANSACTION_HISTORY, body)
+    }
+    pub fn request_hyundaicard_biz_card_limit(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::REQUEST_HYUNDAICARD_BIZ_CARD_LIMIT, body)
     }
     pub fn request_woori_biz_account_list(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::REQUEST_WOORI_BIZ_ACCOUNT_LIST, body)
@@ -2091,6 +2166,9 @@ impl Client {
     pub fn google_lens_search(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::GOOGLE_LENS_SEARCH, body)
     }
+    pub fn crawl_youtube(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::CRAWL_YOUTUBE, body)
+    }
     pub fn url_to_markdown(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::URL_TO_MARKDOWN, body)
     }
@@ -2181,16 +2259,16 @@ impl Client {
     pub fn llm_chat(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::LLM_CHAT, body)
     }
-    pub fn llm_sessions(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::LLM_SESSIONS, body)
-    }
-    pub fn text_pronunciation(&self, body: &Body) -> Result<Response, Error> {
-        self.call(&services::TEXT_PRONUNCIATION, body)
-    }
     pub fn image_batch_status(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::IMAGE_BATCH_STATUS, body)
     }
     pub fn image_batch_result(&self, body: &Body) -> Result<Response, Error> {
         self.call(&services::IMAGE_BATCH_RESULT, body)
+    }
+    pub fn llm_sessions(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::LLM_SESSIONS, body)
+    }
+    pub fn text_pronunciation(&self, body: &Body) -> Result<Response, Error> {
+        self.call(&services::TEXT_PRONUNCIATION, body)
     }
 }
